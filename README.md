@@ -7,7 +7,7 @@ Project description: Soccer Stats is a website that allows users to search for s
 - Head-Head comparison between two players or clubs 
 - Filter search results by league or position
   # API
-Stay up to date with real-time stats on your favorite players and clubs, powered by a public soccer API
+Stay up to date with real-time stats on your favorite players and clubs, powered by a public soccer API.
 # Team Members
 - Jeremiah Israel - 
 - Se'An Holmes - 
