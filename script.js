@@ -36,7 +36,6 @@ const playerTable = document.getElementById("player-table");
 const searchResult = document.getElementById("search-result");
 
 // Remove accents and capital letters so "fermin" matches "Fermín".
-// Remove accents and capital letters so "fermin" matches "Fermín".
 function normalize(text) {
     const result = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     console.debug("normalize():", text, "->", result);
