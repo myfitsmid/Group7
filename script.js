@@ -34,6 +34,11 @@ for (const player of players) {
 const searchInput = document.getElementById("player-search");
 const playerTable = document.getElementById("player-table");
 const searchResult = document.getElementById("search-result");
+const topScorersButton = document.getElementById("top-scorers-btn");
+const showAllButton = document.getElementById("show-all-btn");
+
+// Tracks whether only top scorers should be shown.
+let topScorersOnly = false;
 
 // Remove accents and capital letters so "fermin" matches "Fermín".
 function normalize(text) {
@@ -42,7 +47,7 @@ function normalize(text) {
     return result;
 }
 
-// Display player information and filter by name.
+// Display player information using the search and button filter.
 function displayPlayers() {
     console.group("displayPlayers()");
 
@@ -55,12 +60,16 @@ function displayPlayers() {
 
     const searchText = normalize(searchInput.value.trim());
     console.log("Search text:", searchText || "(empty)");
+    console.log("Top scorers only:", topScorersOnly);
 
     let matches = 0;
     playerTable.replaceChildren();
 
     for (const player of players) {
-        if (normalize(player.name).includes(searchText)) {
+        const nameMatches = normalize(player.name).includes(searchText);
+        const scorerMatches = !topScorersOnly || player.goals >= 10;
+
+        if (nameMatches && scorerMatches) {
             const row = document.createElement("tr");
             const details = [
                 player.name,
@@ -94,9 +103,34 @@ function displayPlayers() {
     console.groupEnd();
 }
 
-// Update the table when the user types.
+// Show only players with 10 or more goals.
+function showTopScorers() {
+    console.log("Top Scorers button clicked.");
+    topScorersOnly = true;
+    displayPlayers();
+}
+
+// Clear the search and show every player.
+function showAllPlayers() {
+    console.log("Show All button clicked.");
+    topScorersOnly = false;
+    if (searchInput) {
+        searchInput.value = "";
+    }
+    displayPlayers();
+}
+
+// Event listeners.
 if (searchInput) {
     searchInput.addEventListener("input", displayPlayers);
+}
+
+if (topScorersButton) {
+    topScorersButton.addEventListener("click", showTopScorers);
+}
+
+if (showAllButton) {
+    showAllButton.addEventListener("click", showAllPlayers);
 }
 
 // Display all players when the page first loads.
