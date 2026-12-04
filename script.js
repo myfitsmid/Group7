@@ -1,75 +1,105 @@
 "use strict";
 
 // Confirm that the JavaScript file loaded.
-console.log("MLS Player Stats website loaded.");
+console.log("Soccer Stats website loaded.");
 
 // Store basic project information.
-const websiteName = "MLS Player Stats";
+const websiteName = "Soccer Stats";
 const groupNumber = 7;
 
 console.log("Website:", websiteName);
 console.log("Group:", groupNumber);
 
-// Fictional player data for practice.
-const playerName = "Alex Rivera";
-const goals = 14;
-const assists = 8;
+// Barcelona player data (snapshot from ESPN, checked Dec 4, 2026).
+const players = [
+    { name: "Raphinha", goals: 18, assists: 3 },
+    { name: "Lamine Yamal", goals: 11, assists: 11 },
+    { name: "Fermín López", goals: 8, assists: 5 },
+    { name: "Anthony Gordon", goals: 2, assists: 5 },
+    { name: "Dani Olmo", goals: 2, assists: 3 },
+    { name: "Karim Adeyemi", goals: 2, assists: 2 },
+    { name: "Pedri", goals: 1, assists: 4 }
+];
 
-// Calculate total goal contributions.
-const goalContributions = goals + assists;
-
-console.log("Player:", playerName);
-console.log("Goals:", goals);
-console.log("Assists:", assists);
-console.log("Total goal contributions:", goalContributions);
-
-// Use a condition to check the player's performance.
-if (goals >= 10) {
-    console.log(playerName + " has scored at least 10 goals.");
-} else {
-    console.log(playerName + " has scored fewer than 10 goals.");
+// Loop through the players and use a condition to check performance.
+for (const player of players) {
+    if (player.goals >= 10) {
+        console.log(player.name + " has scored at least 10 goals.");
+    } else {
+        console.log(player.name + " has scored fewer than 10 goals.");
+    }
 }
-//  Display player information and filter by name.
 
+// Get the page elements.
 const searchInput = document.getElementById("player-search");
 const playerTable = document.getElementById("player-table");
 const searchResult = document.getElementById("search-result");
 
-function displayPlayer() {
-    const searchText = searchInput.value.trim().toLowerCase();
+// Remove accents and capital letters so "fermin" matches "Fermín".
+// Remove accents and capital letters so "fermin" matches "Fermín".
+function normalize(text) {
+    const result = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    console.debug("normalize():", text, "->", result);
+    return result;
+}
 
-    // Remove the previous result before displaying a new one.
+// Display player information and filter by name.
+function displayPlayers() {
+    console.group("displayPlayers()");
+
+    // Check that the page elements exist.
+    if (!searchInput || !playerTable || !searchResult) {
+        console.error("Missing page element. Check the IDs in code.html.");
+        console.groupEnd();
+        return;
+    }
+
+    const searchText = normalize(searchInput.value.trim());
+    console.log("Search text:", searchText || "(empty)");
+
+    let matches = 0;
     playerTable.replaceChildren();
 
-    // Check whether the player's name matches the search.
-    if (playerName.toLowerCase().includes(searchText)) {
-        const row = document.createElement("tr");
+    for (const player of players) {
+        if (normalize(player.name).includes(searchText)) {
+            const row = document.createElement("tr");
+            const details = [
+                player.name,
+                player.goals,
+                player.assists,
+                player.goals + player.assists
+            ];
 
-        const playerDetails = [
-            playerName,
-            goals,
-            assists,
-            goalContributions
-        ];
+            for (const detail of details) {
+                const cell = document.createElement("td");
+                cell.textContent = detail;
+                row.appendChild(cell);
+            }
 
-        playerDetails.forEach(function (detail) {
-            const cell = document.createElement("td");
-            cell.textContent = detail;
-            row.appendChild(cell);
-        });
-
-        playerTable.appendChild(row);
-
-        searchResult.textContent = "1 player found.";
-        console.log("Search result: player found.");
-    } else {
-        searchResult.textContent = "No players found.";
-        console.log("Search result: no players found.");
+            playerTable.appendChild(row);
+            matches++;
+            console.log("Match found:", player.name);
+        }
     }
+
+    if (matches === 0) {
+        searchResult.textContent = "No players found.";
+        console.warn("No players matched the search.");
+    } else if (matches === 1) {
+        searchResult.textContent = "1 player found.";
+    } else {
+        searchResult.textContent = matches + " players found.";
+    }
+
+    console.log("Total matches:", matches);
+    console.groupEnd();
 }
 
 // Update the table when the user types.
-searchInput.addEventListener("input", displayPlayer);
+if (searchInput) {
+    searchInput.addEventListener("input", displayPlayers);
+}
 
-// Display the player when the page first loads.
-displayPlayer();
+// Display all players when the page first loads.
+console.table(players);
+displayPlayers();
