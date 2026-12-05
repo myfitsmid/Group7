@@ -120,7 +120,7 @@ function showAllPlayers() {
     displayPlayers();
 }
 
-// Event listeners.
+// Event listeners for the search box and buttons.
 if (searchInput) {
     searchInput.addEventListener("input", displayPlayers);
 }
@@ -136,3 +136,65 @@ if (showAllButton) {
 // Display all players when the page first loads.
 console.table(players);
 displayPlayers();
+
+// Contact form validation.
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+
+const fields = [
+    { input: document.getElementById("contact-name"), error: document.getElementById("name-error"), label: "Name", min: 2 },
+    { input: document.getElementById("contact-email"), error: document.getElementById("email-error"), label: "Email", min: 0 },
+    { input: document.getElementById("contact-message"), error: document.getElementById("message-error"), label: "Message", min: 10 }
+];
+
+// Check one field and show an error message if needed.
+function validateField(field) {
+    const value = field.input.value.trim();
+    let message = "";
+
+    if (value === "") {
+        message = field.label + " is required.";
+    } else if (value.length < field.min) {
+        message = field.label + " must be at least " + field.min + " characters.";
+    } else if (field.label === "Email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        message = "Enter a valid email, like name@example.com.";
+    }
+
+    field.error.textContent = message;
+    field.input.classList.toggle("is-invalid", message !== "");
+    console.log("validateField():", field.label, message || "OK");
+    return message === "";
+}
+
+if (contactForm) {
+    // Let JavaScript show the error messages instead of the browser pop-ups.
+    contactForm.noValidate = true;
+
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        let formIsValid = true;
+
+        for (const field of fields) {
+            if (!validateField(field)) {
+                formIsValid = false;
+            }
+        }
+
+        if (formIsValid) {
+            formStatus.textContent = "Form passed validation. (Demo only: nothing is sent.)";
+            contactForm.reset();
+        } else {
+            formStatus.textContent = "";
+        }
+    });
+
+    // Recheck a field while the user fixes it.
+    for (const field of fields) {
+        field.input.addEventListener("input", function () {
+            formStatus.textContent = "";
+            if (field.input.classList.contains("is-invalid")) {
+                validateField(field);
+            }
+        });
+    }
+}
