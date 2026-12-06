@@ -1,13 +1,14 @@
-# Group7 - Soccer Stats
-Project description: Soccer Stats is a website that allows users to search for soccer players and clubs and view useful information and statistics. The website will retrieve live soccer data from a public API and display the results.
+# Group7 - statsBC
+Project description: statsBC lets you explore FC Barcelona scoring statistics and look up soccer player profiles by name The website will retrieve live soccer data from a public API and display the results.
 # Features
-- Search for soccer players
-- Search for soccer clubs
-- View player information and stats(position,age,nationality,club)
-- Head-Head comparison between two players or clubs 
-- Filter search results by league or position
+- Search for FC Barcelona players
+- View player information and stats(position,nationality,and club)
   # API
 Stay up to date with real-time stats on your favorite players and clubs, powered by a public soccer API.
+
+# Contact Form
+- The form checks the name, email address, and message and displays feedback. Submission is a classroom demonstration only.
+  
 # Team Members
 - Jeremiah Israel - 
 - Se'An Holmes - 
