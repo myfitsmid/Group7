@@ -12,3 +12,11 @@ Stay up to date with real-time stats on your favorite players and clubs, powered
 - Jeremiah Israel - 
 - Se'An Holmes - 
 - Andrew cameron - 
+
+## API Used
+
+TheSportsDB API
+https://www.thesportsdb.com/
+
+The website uses JavaScript Fetch API to retrieve soccer
+player and club information and display search results.
