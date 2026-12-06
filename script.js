@@ -198,3 +198,56 @@ if (contactForm) {
         });
     }
 }
+
+"use strict";
+
+// Website information
+const websiteName = "Soccer Stats";
+const groupNumber = 7;
+
+console.log("Soccer Stats website loaded.");
+console.log("Website:", websiteName);
+console.log("Group:", groupNumber);
+
+// Barcelona player statistics
+// Saved statistics from December 4, 2026.
+const players = [
+    { name: "Raphinha", goals: 18, assists: 3 },
+    { name: "Lamine Yamal", goals: 11, assists: 11 },
+    { name: "Fermín López", goals: 8, assists: 5 },
+    { name: "Anthony Gordon", goals: 2, assists: 5 },
+    { name: "Dani Olmo", goals: 2, assists: 3 },
+    { name: "Karim Adeyemi", goals: 2, assists: 2 },
+    { name: "Pedri", goals: 1, assists: 4 }
+];
+
+// Check player performance
+for (const player of players) {
+    if (player.goals >= 10) {
+        console.log(player.name + " has scored at least 10 goals.");
+    } else {
+        console.log(player.name + " has scored fewer than 10 goals.");
+    }
+}
+
+// Get page elements
+const searchInput = document.getElementById("player-search");
+const playerTable = document.getElementById("player-table");
+const searchResult = document.getElementById("search-result");
+const topScorersButton = document.getElementById("top-scorers-btn");
+const showAllButton = document.getElementById("show-all-btn");
+
+let topScorersOnly = false;
+
+// Remove accents and capital letters
+function normalize(text) {
+    return text.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+// Display and filter players
+function displayPlayers() {
+    console.group("displayPlayers()");
+
+    if (!searchInput
