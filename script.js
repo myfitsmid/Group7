@@ -235,14 +235,14 @@ async function searchPlayer() {
 
         console.log("API response:", data);
 
-        if (!data.players || data.players.length === 0) {
+        if (!data.player || data.player.length === 0) {
             apiResult.textContent = "No players found.";
             return;
         }
 
         apiResult.replaceChildren();
 
-        for (const player of data.players) {
+        for (const player of data.player) {
             const card = document.createElement("div");
             card.className = "card p-3 mb-3";
 
