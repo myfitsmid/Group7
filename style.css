@@ -19,3 +19,58 @@ h1 {
 footer {
     margin-top: 40px;
 }
+/* FC Barcelona colors */
+
+body {
+    background-color: #f4f4f4;
+    color: #0a1833;
+}
+
+.navbar {
+    background-color: #004d98 !important;
+    border-bottom: 4px solid #a50044;
+}
+
+.navbar-brand {
+    color: #edbb00 !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+.nav-link:hover {
+    color: #edbb00 !important;
+}
+
+h1 {
+    color: #a50044;
+}
+
+h2 {
+    color: #004d98;
+}
+
+.btn-primary {
+    background-color: #a50044;
+    border-color: #a50044;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #004d98;
+    border-color: #004d98;
+}
+
+.card {
+    border-top: 4px solid #004d98;
+}
+
+footer {
+    background-color: #0a1833 !important;
+    color: #edbb00 !important;
+    text-align: center;
+    padding: 20px;
+    border-top: 4px solid #a50044;
+}
