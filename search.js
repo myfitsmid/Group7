@@ -17,11 +17,9 @@ async function searchPlayer() {
     searchBtn.disabled = true;
 
     try {
-        const response = await fetch(
-            "https://www.thesportsdb.com/api/v1/json/123/searchplayers.php?p="
-            + encodeURIComponent(name)
-        );
-
+       const response = await fetch(
+    "https://www.thesportsdb.com/api/v1/json/123/lookup_all_players.php?id=133739"
+);
         if (!response.ok) {
             throw new Error("API request failed.");
         }
@@ -33,11 +31,7 @@ async function searchPlayer() {
     console.log("API response:", data);
 
 const players = (data.player || []).filter(player =>
-    (player.strSport || "").toLowerCase() === "soccer"
-);
-        if (players.length === 0) {
-            results.textContent = "No players found.";
-            return;
+    (player.strPlayer || "").toLowerCase().includes(name.toLowerCase())
         }
 
         for (const player of players) {
