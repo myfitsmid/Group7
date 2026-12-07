@@ -30,15 +30,13 @@ async function searchPlayer() {
 
         results.replaceChildren();
 
-        const players = (data.player || []).filter(player =>
-            player.strSport === "Soccer" &&
-            ["barcelona", "fc barcelona"].includes(
-                (player.strTeam || "").toLowerCase()
-            )
-        );
+    console.log("API response:", data);
 
+const players = (data.player || []).filter(player =>
+    (player.strSport || "").toLowerCase() === "soccer"
+);
         if (players.length === 0) {
-            results.textContent = "No Barcelona players found.";
+            results.textContent = "No players found.";
             return;
         }
 
