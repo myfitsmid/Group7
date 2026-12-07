@@ -1,5 +1,4 @@
 
-// AI assistance: ChatGPT helped develop the search feature.
 
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
