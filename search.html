@@ -13,7 +13,7 @@
 
     <nav class="navbar navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="code.html">Soccer Stats</a>
+           <a class="navbar-brand" href="code.html">StatsBC</a>
 
             <div class="navbar-nav flex-row flex-wrap gap-3">
                 <a class="nav-link" href="code.html">Home</a>
@@ -26,43 +26,36 @@
 
     <main class="container mt-5">
 
-        <h1 class="text-center">Soccer Search</h1>
+       <h1 class="text-center">Barcelona Player Search</h1>
 
         <p class="text-center">
-            Search for your favorite soccer players and clubs.
-        </p>
+    Search for your favorite FC Barcelona players
+    and view their information.
+</p>
 
-        <div class="card p-4 mt-4">
+<div class="card p-4 mt-4">
 
-            <label for="searchType">Search Type</label>
+    <label for="searchInput">Enter a player name</label>
 
-            <select id="searchType" class="form-select mb-3">
-                <option value="player">Player</option>
-                <option value="team">Club</option>
-            </select>
+    <input type="text" id="searchInput"
+           class="form-control mb-3"
+           placeholder="Example: Pedri or Raphinha">
 
-            <label for="searchInput">Enter a name</label>
+    <button id="searchBtn" class="btn btn-primary">
+        Search
+    </button>
 
-            <input type="text" id="searchInput"
-                   class="form-control mb-3"
-                   placeholder="Example: Barcelona or Messi">
+</div>
 
-            <button id="searchBtn" class="btn btn-primary">
-                Search
-            </button>
+<h2 class="mt-5">Search Results</h2>
 
-        </div>
-
-        <h2 class="mt-5">Search Results</h2>
-
-        <div id="results" class="row">
-            <p>Your search results will appear here.</p>
-        </div>
-
-    </main>
+<div id="results" class="row">
+    <p>Your search results will appear here.</p>
+</div>
+  </main>
 
     <footer class="mt-5">
-        <p>Soccer Stats | INFO 202 | Group 7</p>
+       <p>StatsBC | INFO 202 | Group 7</p>
     </footer>
 
     <script src="search.js"></script>
