@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StatsBC | Group Members</title>
+    <title>Soccer Stats | Home</title>
 
     <!-- Bootstrap CSS -->
     <link
@@ -20,7 +20,7 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">Soccer Stats</a>
+                <a class="navbar-brand" href="code.html">Soccer Stats</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                     aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -28,16 +28,16 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
+                            <a class="nav-link active" aria-current="page" href="code.html">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html#player-stats">Players</a>
+                            <a class="nav-link" href="#player-stats">Players</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="members.html">Group Members</a>
+                            <a class="nav-link" href="#contact">Contact</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html#contact">Contact</a>
+                            <a class="nav-link" href="members.html">Group Members</a>
                         </li>
                     </ul>
                 </div>
@@ -46,56 +46,89 @@
     </header>
 
     <main class="container mt-5">
-        <h1>Meet the Team</h1>
+        <h1>Welcome to Soccer Stats</h1>
 
-        <p class="lead">
-            StatsBC was built by three teammates who shared every role on the project.
-        </p>
+        <p class="lead">Explore goals and assists for FC Barcelona players.</p>
 
-        <section id="group-members" class="mt-4">
-            <h2 class="visually-hidden">Group Members</h2>
+        <h2 class="mt-4">Find Your Favorite Players</h2>
 
-            <div class="row g-4">
+        <p>Search the table below by player name.</p>
 
-                <!-- Member 1 -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 text-center shadow-sm">
-                        <div class="card-body">
-                            <h3 class="card-title h5">Jeremiah Israel</h3>
-                            <p class="card-text text-muted mb-0">Developer, Designer &amp; Tester</p>
-                        </div>
-                    </div>
-                </div>
+        <a href="#player-stats" class="btn btn-primary">Search Players</a>
 
-                <!-- Member 2 -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 text-center shadow-sm">
-                        <div class="card-body">
-                            <h3 class="card-title h5">Se'an Holmes</h3>
-                            <p class="card-text text-muted mb-0">Developer, Designer &amp; Tester</p>
-                        </div>
-                    </div>
-                </div>
+        <!-- Player search -->
+        <section id="player-stats" class="mt-5">
+            <h2>Player Statistics</h2>
 
-                <!-- Member 3 -->
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 text-center shadow-sm">
-                        <div class="card-body">
-                            <h3 class="card-title h5">Andrew Cameron</h3>
-                            <p class="card-text text-muted mb-0">Developer, Designer &amp; Tester</p>
-                        </div>
-                    </div>
-                </div>
+            <p class="text-muted">
+                Barcelona stats from ESPN, checked December 4, 2026. They do not update live.
+            </p>
 
+            <label for="player-search" class="form-label">Search by player name</label>
+
+            <input type="search" id="player-search" class="form-control mb-3" placeholder="Try Pedri">
+
+            <p id="search-result" role="status"></p>
+
+            <!-- Filter buttons -->
+            <div class="mb-3">
+                <button type="button" id="top-scorers-btn" class="btn btn-success">Top Scorers</button>
+                <button type="button" id="show-all-btn" class="btn btn-secondary">Show All</button>
             </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <caption>FC Barcelona player statistics</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Player</th>
+                            <th scope="col">Goals</th>
+                            <th scope="col">Assists</th>
+                            <th scope="col">Goal Contributions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="player-table"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Contact form -->
+        <section id="contact" class="mt-5">
+            <h2>Contact Us</h2>
+
+            <form id="contact-form">
+                <div class="mb-3">
+                    <label for="contact-name" class="form-label">Name</label>
+                    <input type="text" id="contact-name" name="name" class="form-control"
+                        required minlength="2" maxlength="50">
+                    <div id="name-error" class="text-danger" aria-live="polite"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="contact-email" class="form-label">Email</label>
+                    <input type="email" id="contact-email" name="email" class="form-control" required>
+                    <div id="email-error" class="text-danger" aria-live="polite"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="contact-message" class="form-label">Message</label>
+                    <textarea id="contact-message" name="message" class="form-control" rows="4"
+                        required minlength="10" maxlength="500"></textarea>
+                    <div id="message-error" class="text-danger" aria-live="polite"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <p id="form-status" class="text-success mt-3" role="status"></p>
+            </form>
         </section>
     </main>
 
     <footer class="bg-dark text-white text-center py-3 mt-5">
-        <p class="mb-0">&copy; 2026 StatsBC. Student Project.</p>
+        <p class="mb-0">&copy; 2026 Soccer Stats. Student Project.</p>
     </footer>
 
     <!-- Bootstrap JavaScript (makes the mobile menu work) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
