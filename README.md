@@ -10,7 +10,7 @@ Stay up to date with real-time stats on your favorite players and clubs, powered
 - The form checks the name, email address, and message and displays feedback. Submission is a classroom demonstration only.
   
 # Team Members/Roles
-- Jeremiah Israel - Developer/Designer
+- Jeremiah Israel - Developer/Designer/Tester
 - Se'An Holmes - Developer/Design/Tester
 - Andrew cameron - Developer/Designer/Tester
 
