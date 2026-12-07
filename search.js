@@ -32,8 +32,12 @@ async function searchPlayer() {
 
 const players = (data.player || []).filter(player =>
     (player.strPlayer || "").toLowerCase().includes(name.toLowerCase())
-        }
+);
 
+if (players.length === 0) {
+    results.textContent = "No Barcelona players found.";
+    return;
+}
         for (const player of players) {
 
             const card = document.createElement("div");
